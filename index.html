@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALL AI ULTIMATE - Password Protected</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#001a1a;color:white;min-height:100vh;overflow-x:hidden}
+@keyframes ocean{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes rainbow{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+#bg{position:fixed;inset:0;z-index:-1;background:linear-gradient(45deg,#00ff88,#00d4ff,#00ffcc,#00ff66,#00ffff,#00ff88);background-size:400% 400%;animation:ocean 8s infinite;opacity:0.25}
+#bg2{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 50%,rgba(0,255,136,0.3),transparent 70%);animation:rainbow 10s infinite}
+h1{text-align:center;font-size:28px;padding:15px;text-shadow:0 0 20px #00ff88}
+h1 span{color:#00ff88}
+#search{width:95%;margin:10px auto;display:block;padding:14px;border-radius:50px;border:2px solid #00ff88;background:#001a1a;color:white;font-size:16px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px}
+button{border:none;padding:12px 18px;border-radius:50px;font-weight:bold;cursor:pointer;background:#00ff88;color:black}
+button.pink{background:#ff00aa;color:white}
+button.blue{background:#00aaff;color:white}
+.card{background:rgba(0,30,30,0.9);border:2px solid #00ff88;border-radius:18px;padding:14px;margin:10px;border-left:6px solid #00ff88}
+.card.visited{border-color:gold;background:rgba(50,40,0,0.9);box-shadow:0 0 20px gold}
+.card.visited::after{content:" ✅ VISITED PERMANENT";color:gold;font-weight:bold}
+.card h3{font-size:18px}
+.card p{font-size:13px;color:#ccc;margin:6px 0}
+.price{color:#00ff88;font-weight:bold}
+.skills{font-size:12px;background:#002222;padding:8px;border-radius:10px;margin:6px 0}
+.openBtn{width:100%;padding:12px;border-radius:12px;font-size:15px;margin-top:8px}
+.history{background:#001111;padding:12px;border-radius:12px;margin:10px;border:1px solid #00ff88;font-size:13px;max-height:200px;overflow-y:auto}
+#dialog{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:999}
+#dialogBox{background:#002222;border:3px solid #00ff88;padding:25px;border-radius:20px;width:90%;max-width:400px;text-align:center;box-shadow:0 0 30px #00ff88;animation:rainbow 5s infinite}
+#dialogBox input{width:100%;padding:14px;border-radius:12px;border:none;font-size:18px;text-align:center;margin:12px 0}
+#dialogBox button{width:100%;margin:5px 0}
+.wrong{color:#ff4444;font-weight:bold}
+.correct{color:#00ff88;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="bg2"></div>
+<h1>🌊 <span>ALL AI ULTIMATE</span> 🌈<br><small style="font-size:14px">Neon Ocean + Rainbow | Offline Save | Password: codegeas | + Teamily AI</small></h1>
+<input id="search" placeholder="🔍 Search: teamily, rosebud, gpt, claude, gemini, grok..." oninput="render()">
+<div class="btns">
+<button onclick="filterCat('ALL')">🌐 LAHAT</button>
+<button onclick="filterCat('Text to Game')">🎮 TEXT TO GAME</button>
+<button onclick="filterCat('Chat AI')">💬 CHAT AI</button>
+<button onclick="filterCat('Image/Video')">🎨 IMAGE/VIDEO</button>
+<button class="pink" onclick="showHistory()">📜 HISTORY</button>
+<button class="blue" onclick="speakAI('Welcome sa All AI Ultimate! Nandito na si Teamily AI!')">🗣️ AI VOICE</button>
+<button onclick="clearAll()" style="background:#ff4444;color:white">🗑️ CLEAR HISTORY</button>
+</div>
+<div class="history" id="historyBox">📜 History: Wala pa. Click ka ng AI para mag-record.</div>
+<div id="list"></div>
+
+<div id="dialog"><div id="dialogBox">
+<h2>🔐 PASSWORD MUNA!</h2>
+<p id="dialogTitle">Para ma-open si ...</p>
+<input id="passInput" type="password" placeholder="Type password: codegeas">
+<div id="passMsg"></div>
+<button onclick="checkPass()">✅ UNLOCK</button>
+<button onclick="closeDialog()" style="background:#555;color:white">❌ CANCEL</button>
+<p style="font-size:12px;margin-top:10px">Hint: codegeas<br>Kahit mali password mo, VISITED pa rin sya permanently. Pag tama, NOT VISITED YET lalabas pero naka-save pa rin.</p>
+</div></div>
+
+<script>
+let allAI = [
+["Teamily AI","Text to Game","Messenger na may AI teammates, group chat + AI agents, Studio gawa game / website / slides / docs, AI Twin, memory. FREE pwede Text to Game!","Free $0 + Plus $19.99/mo + Premium $99.99/mo + Pro $199.99/mo","https://teamily.ai"],
+["Teamily AI - Pricing","Text to Game","Presyo ni Teamily, Free / Plus / Premium / Pro","Free $0","https://teamily.ai/pricing"],
+["Rosebud AI","Text to Game","Text to Game, gawa game tulad ng Lodi vs Werpanot, no code","Free + $10/mo Pro","https://rosebud.ai"],
+["Replit AI","Text to Game","Text to App/Game, coding + AI agent, multiplayer","Free + $25/mo Pro","https://replit.com"],
+["Lovable.dev","Text to Game","Text to Website/App, pang-startup, pang-game UI","Free + $25/mo Pro","https://lovable.dev"],
+["Base44","Text to Game","Text to App, pang-business app, no code","Free + $20/mo","https://base44.com"],
+["Jan AI","Chat AI","Offline AI, sa computer mo lang, private, no internet","Free, Open Source","https://jan.ai"],
+["Jan v3.5","Chat AI","Bagong model ni Jan, offline, mabilis","Free","https://jan.ai"],
+["Vane AI","Chat AI","AI Agent, pang-coding, pang-task","Free + Paid","https://vane.ai"],
+["OpenCode","Chat AI","Open-source AI coding agent, sa terminal","Free, Open Source","https://opencode.ai"],
+["WhisperX","Chat AI","Audio to Text, pang-transcribe, pang-subtitle, mabilis","Free, Open Source","https://github.com/m-bain/whisperX"],
+["Invoke AI","Image/Video","Image generation, Stable Diffusion UI, pang-art","Free, Open Source","https://invoke-ai.github.io/InvokeAI/"],
+["Flux v2","Image/Video","Image generation, pinaka-ganda ngayon, pang-Lodi image","Free + Paid API","https://bfl.ai"],
+["AI Fluency","Chat AI","AI English tutor, pang-practice mag-English","Free + $9/mo","https://aifluency.com"],
+["GPT 5","Chat AI","Pinaka-bago ni OpenAI, reasoning + coding + image","Free + $20/mo Plus","https://chatgpt.com"],
+["GPT 6.1 Astra","Chat AI","Future model, pang-advanced agent","Paid, $20+/mo","https://chatgpt.com"],
+["GPT 3","Chat AI","Lumang GPT, pang-text lang","Paid API","https://platform.openai.com"],
+["GPT 3.5","Chat AI","Dating free ChatGPT, mabilis","Free dati, API paid","https://chatgpt.com"],
+["GPT 4","Chat AI","Malakas, pang-coding, pang-reasoning","$20/mo Plus","https://chatgpt.com"],
+["GPT 4 Turbo","Chat AI","Mas mabilis na GPT-4, mas mura","Paid API","https://platform.openai.com"],
+["GPT 4o","Chat AI","Omni, text + image + voice, mabilis","Free + $20/mo","https://chatgpt.com"],
+["ChatGPT 5.5","Chat AI","Bagong ChatGPT, mas matalino pa sa 5.1","Free + $20/mo","https://chatgpt.com"],
+["Claude","Chat AI","Kapatid ni ChatGPT, gawa ni Anthropic, pang-sulat","Free + $20/mo Pro","https://claude.ai"],
+["Claude Opus","Chat AI","Pinaka-malakas na Claude, pang-research","$20/mo Pro, $100/mo Max","https://claude.ai"],
+["Claude Sonnet","Chat AI","Balanced Claude, pang-araw-araw","Free + $20/mo","https://claude.ai"],
+["Claude Haiku","Chat AI","Pinaka-mabilis, pinaka-mura na Claude","Free + API","https://claude.ai"],
+["Gemini","Chat AI","Main AI ni Google","Free + $19.99/mo Advanced","https://gemini.google.com"],
+["Bard","Chat AI","Lumang pangalan ni Gemini, wala na","Wala na, Gemini na","https://gemini.google.com"],
+["Gemini 3.1 Pro","Chat AI","Advanced reasoning, pang-coding","$19.99/mo Advanced","https://gemini.google.com"],
+["Gemini Advanced","Chat AI","Paid Gemini, pinaka-malakas","$19.99/mo","https://one.google.com/about/plans"],
+["Grok","Chat AI","AI ni Elon, sa X / Twitter","Free + $8/mo Plus","https://grok.com"],
+["Grok 1","Chat AI","Unang Grok, lumang model","Free dati","https://grok.com"],
+["Grok 4","Chat AI","Pinaka-bago, pang-reasoning, pang-image","Free + $8/mo Plus, $30/mo Premium","https://grok.com"],
+["DeepSeek","Chat AI","AI galing China, mura, pang-coding, pang-reasoning","Free + API mura","https://deepseek.com"],
+["Nvidia","Chat AI","Nvidia AI, pang-GPU, pang-image, pang-robot","Free + Paid Cloud","https://nvidia.com/ai"],
+["Llama","Chat AI","Open-source AI ni Meta, pang-developer","Free, Open Source","https://llama.meta.com"],
+["Llama 2","Chat AI","Lumang Llama, open-source","Free","https://llama.meta.com"],
+["Qwen","Chat AI","AI ni Alibaba, pang-coding, pang-Tagalog din","Free, Open Source","https://qwen.ai"],
+["Llama 4","Chat AI","Bagong Llama, multimodal, pang-image + text","Free","https://llama.meta.com"],
+["Muse Spark","Chat AI","AI ni Meta, pang-Meta AI, pang-coding","Free","https://muse.ai"],
+["Mistral","Chat AI","AI galing France, pang-coding, mabilis","Free + $14.99/mo","https://mistral.ai"],
+["Le Chat","Chat AI","Chat app ni Mistral, parang ChatGPT","Free + $14.99/mo","https://chat.mistral.ai"],
+["Vibe","Chat AI","AI coding, pang-gawa ng app gamit boses","Free + Paid","https://vibe.co"],
+["Perplexity","Chat AI","AI Search, may sources, pang-research","Free + $20/mo Pro","https://perplexity.ai"],
+["Perplexity Pro","Chat AI","Paid Perplexity, mas maraming model","$20/mo Pro","https://perplexity.ai"],
+["Perplexity Comet","Chat AI","Browser ni Perplexity, AI browser","Free + $20/mo Pro","https://perplexity.ai"],
+["ChatGPT 5.1","Chat AI","Bagong ChatGPT, pang-araw-araw","Free + $20/mo","https://chatgpt.com"],
+["Gemini 3","Chat AI","Bagong Gemini, pang-reasoning","Free + $19.99/mo","https://gemini.google.com"],
+["Grok 4.7","Chat AI","Pinaka-bago ni Grok","Free + $30/mo","https://grok.com"],
+["Boba AI","Image/Video","Text to Video, pang-anime trailer","Free + Paid","https://boba.video"],
+["Tesana AI","Text to Game","Text to Game, pang-buo game","Free + $25/mo Pro","https://tesana.ai"],
+["Meta AI","Chat AI","AI sa Messenger / IG / FB, ako to!","Free","https://meta.ai"]
+];
+let currentAI = null;
+let currentCat = 'ALL';
+let visits = JSON.parse(localStorage.getItem('allAI_visits') || '{}');
+let history = JSON.parse(localStorage.getItem('allAI_history') || '[]');
+function render(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let html = '';
+  allAI.forEach((a,i)=>{
+    if(currentCat!=='ALL' && a[1]!==currentCat) return;
+    if(q && !a.join(' ').toLowerCase().includes(q)) return;
+    let key = a[0];
+    let v = visits[key];
+    let isVisited = v ? 'visited' : '';
+    let status = v ? ` | Last Visit: ${v.time} | Status: ${v.status}` : ' | NOT VISITED YET';
+    html += `<div class="card ${isVisited}"><h3>${a[0]} ${v?'✅':''}</h3><p><b>Klase:</b> ${a[1]} ${status}</p><p><b>Skill / Definition:</b> ${a[2]}</p><p class="price">💰 Price: ${a[3]}</p><div class="skills">🛠️ Skills: ${a[2]} | Link: ${a[4]}</div><button class="openBtn" onclick="openAI('${a[0]}','${a[4]}')">🔐 CLICK TO OPEN - PASSWORD MUNA</button></div>`;
+  });
+  document.getElementById('list').innerHTML = html || '<p style="text-align:center">Walang nahanap. Try ibang search.</p>';
+  updateHistoryBox();
+}
+function openAI(name, url){
+  currentAI = {name, url};
+  document.getElementById('dialogTitle').innerText = `Para ma-open si ${name}`;
+  document.getElementById('passInput').value = '';
+  document.getElementById('passMsg').innerHTML = '';
+  document.getElementById('dialog').style.display = 'flex';
+}
+function closeDialog(){ document.getElementById('dialog').style.display='none'; }
+function checkPass(){
+  let pass = document.getElementById('passInput').value;
+  let now = new Date();
+  let stamp = now.toLocaleString('en-PH',{timeZone:'Asia/Manila'}) + ' | ' + now.toISOString();
+  let status = '';
+  if(pass === 'codegeas'){
+    status = 'CORRECT - NOT VISITED YET (pero naka-save)';
+    document.getElementById('passMsg').innerHTML = '<div class="correct">✅ TAMA! Password correct! Pero status: NOT VISITED YET pa rin, pero naka-save na sa history!</div>';
+    history.unshift({name: currentAI.name, time: stamp, status: status, pass: 'TAMA'});
+    visits[currentAI.name] = {time: stamp, status: 'NOT VISITED YET - CORRECT PASS'};
+    setTimeout(()=>{ closeDialog(); window.open(currentAI.url,'_blank'); render(); }, 1200);
+  } else {
+    status = 'WRONG PASS - VISITED PERMANENT';
+    document.getElementById('passMsg').innerHTML = '<div class="wrong">❌ MALI PASSWORD! Pero VISITED pa rin sya PERMANENTLY, hindi mabubura! Try ulit: codegeas</div>';
+    history.unshift({name: currentAI.name, time: stamp, status: status, pass: 'MALI'});
+    visits[currentAI.name] = {time: stamp, status: 'VISITED PERMANENT - WRONG PASS'};
+    setTimeout(()=>{ closeDialog(); render(); }, 1500);
+  }
+  localStorage.setItem('allAI_visits', JSON.stringify(visits));
+  localStorage.setItem('allAI_history', JSON.stringify(history));
+  updateHistoryBox();
+}
+function updateHistoryBox(){
+  if(history.length===0){ document.getElementById('historyBox').innerHTML = '📜 History: Wala pa.'; return; }
+  let h = '📜 HISTORY - Real Time Stamp (Asia/Manila):<br>';
+  history.slice(0,20).forEach(x=>{ h += `• ${x.time} - ${x.name} - ${x.status}<br>`; });
+  document.getElementById('historyBox').innerHTML = h;
+}
+function showHistory(){ alert('History mo nasa taas! Total visits: ' + history.length); }
+function filterCat(cat){ currentCat = cat; render(); }
+function clearAll(){ if(confirm('Burahin lahat ng history?')){ localStorage.removeItem('allAI_visits'); localStorage.removeItem('allAI_history'); visits={}; history=[]; render(); } }
+function speakAI(t){ let u=new SpeechSynthesisUtterance(t); u.lang='fil-PH'; window.speechSynthesis.speak(u); }
+render();
+</script>
+</body>
+</html>
